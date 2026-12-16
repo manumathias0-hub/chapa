@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- EDITAR AQUI: cidade no título -->
+<title>Chapa Sanduberia | Hambúrguer na chapa em Brasília - DF</title>
+<meta name="description" content="Chapa Sanduberia: hambúrgueres e sanduíches feitos na chapa. Veja o cardápio e peça pelo WhatsApp.">
+<link rel="icon" href="logo.jpeg">
+<meta property="og:title" content="Chapa Sanduberia">
+<meta property="og:description" content="Sanduíches na chapa, do jeito que tem que ser. Peça pelo WhatsApp.">
+<meta property="og:image" content="logo.jpeg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== CORES TIRADAS DA LOGO ===== */
+:root{
+  --fundo:#101211;          /* fundo preto da logo */
+  --fundo-2:#1a1d1b;        /* variação mais clara do fundo (cards) */
+  --creme:#F5EDD0;          /* cor do texto/letras da logo */
+  --laranja:#D9782D;        /* sombra laranja da logo (destaque) */
+  --laranja-escuro:#A8521A; /* laranja mais escuro (hover) */
+  --fonte-titulo:'Archivo Black',Impact,sans-serif; /* letra grossa e larga, como a logo */
+  --fonte-texto:'Archivo',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--fundo);color:var(--creme);font-family:var(--fonte-texto);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--fonte-titulo);text-transform:uppercase;line-height:1.1;font-weight:400}
+h2{font-size:clamp(1.8rem,5vw,2.8rem);margin-bottom:8px;text-shadow:-3px 3px 0 var(--laranja)} /* sombra deslocada igual à logo */
+:focus-visible{outline:3px solid var(--laranja);outline-offset:3px}
+.container{width:min(1100px,92%);margin:auto}
+section{padding:72px 0}
+.sub{opacity:.8;margin-bottom:32px}
+
+/* Botões: cantos retos e sombra deslocada, como a logo */
+.btn{display:inline-block;min-height:48px;padding:12px 24px;border:2px solid var(--creme);background:var(--laranja);color:var(--fundo);
+  font-family:var(--fonte-titulo);text-transform:uppercase;font-size:.9rem;cursor:pointer;box-shadow:-4px 4px 0 var(--creme);transition:.2s}
+.btn:hover{background:var(--laranja-escuro);color:var(--creme);transform:translate(-2px,2px);box-shadow:-2px 2px 0 var(--creme)}
+.btn.vazado{background:transparent;color:var(--creme);box-shadow:-4px 4px 0 var(--laranja)}
+.btn.vazado:hover{background:var(--creme);color:var(--fundo)}
+
+/* Cabeçalho */
+header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(16,18,17,.95);border-bottom:2px solid var(--laranja)}
+.topo{display:flex;align-items:center;justify-content:space-between;height:76px;gap:12px}
+.logo-mini{height:58px;width:auto;max-width:170px;object-fit:contain;mix-blend-mode:screen}
+nav ul{display:flex;gap:20px;list-style:none}
+nav a{font-weight:700;text-transform:uppercase;font-size:.85rem;padding:8px 0}
+nav a:hover{color:var(--laranja)}
+.selo{font-size:.75rem;font-weight:700;padding:4px 10px;border:2px solid;white-space:nowrap}
+.selo.aberto{color:#7CE08A}.selo.fechado{color:#FF8A7A}
+.acoes{display:flex;align-items:center;gap:10px}
+.acoes .btn{padding:8px 16px;min-height:44px;font-size:.8rem}
+.menu-btn{display:none;background:none;border:2px solid var(--creme);color:var(--creme);width:46px;height:46px;font-size:1.4rem;cursor:pointer}
+@media(max-width:860px){
+  .menu-btn{display:block}
+  nav{position:absolute;top:76px; left:0;right:0;background:var(--fundo);border-bottom:2px solid var(--laranja);display:none}
+  nav.aberto{display:block}
+  nav ul{flex-direction:column;gap:0;padding:8px 4%}
+  nav a{display:block;padding:14px 0;border-bottom:1px solid var(--fundo-2)}
+  .acoes .btn{display:none}
+}
+
+/* Hero */
+/* ===== HERO: texto de um lado, foto grande do outro ===== */
+.hero{position:relative;padding:118px 0 64px;background:
+  radial-gradient(600px 420px at 78% 42%,rgba(217,120,45,.28),transparent 65%), /* brilho laranja atrás do lanche */
+  var(--fundo)}
+.hero-grade{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero-selo{display:inline-block;border:2px solid var(--laranja);color:var(--laranja);font-weight:700;
+  text-transform:uppercase;font-size:.75rem;letter-spacing:.08em;padding:5px 12px;margin-bottom:18px}
+.hero h1{font-size:clamp(2.6rem,6.5vw,4.6rem);text-shadow:-5px 5px 0 var(--laranja);margin-bottom:16px}
+.hero h1 .destaque{color:var(--laranja);text-shadow:-5px 5px 0 var(--creme)}
+.hero p{max-width:480px;margin-bottom:26px;font-size:1.12rem;opacity:.92}
+.hero .botoes{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:26px}
+/* Informações de venda logo na primeira tela */
+.hero-info{display:flex;flex-wrap:wrap;gap:10px;list-style:none}
+.hero-info li{border:2px solid var(--fundo-2);background:rgba(245,237,208,.06);padding:8px 14px;font-size:.88rem;font-weight:600}
+.hero-info strong{color:var(--laranja)}
+/* Foto grande, com preço sobre ela */
+.hero-foto-wrap{position:relative}
+.hero-foto{width:100%;aspect-ratio:1/1;object-fit:cover;border:3px solid var(--creme);box-shadow:-10px 10px 0 var(--laranja)}
+.hero-preco{position:absolute;left:-14px;bottom:22px;background:var(--creme);color:var(--fundo);
+  border:2px solid var(--fundo);box-shadow:-5px 5px 0 var(--laranja);padding:10px 16px}
+.hero-preco small{display:block;text-transform:uppercase;font-weight:700;font-size:.7rem;letter-spacing:.06em}
+.hero-preco strong{font-family:var(--fonte-titulo);font-size:1.35rem}
+.hero-carimbo{position:absolute;top:-18px;right:-10px;width:104px;height:104px;border-radius:50%;
+  background:var(--laranja);color:var(--fundo);border:2px dashed var(--fundo);
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  font-family:var(--fonte-titulo);font-size:.72rem;text-transform:uppercase;line-height:1.25;transform:rotate(10deg)}
+/* No celular: um embaixo do outro */
+@media(max-width:860px){
+  .hero{padding-top:96px}
+  .hero-grade{grid-template-columns:1fr;gap:36px}
+  .hero .botoes .btn{flex:1;text-align:center}
+  .hero-preco{left:10px}
+  .hero-carimbo{right:6px;width:88px;height:88px}
+}
+/* Cards */
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px}
+.card{background:var(--fundo-2);border:2px solid var(--creme);box-shadow:-5px 5px 0 var(--laranja);display:flex;flex-direction:column}
+.foto{aspect-ratio:4/3;background:linear-gradient(135deg,var(--laranja-escuro),var(--fundo));overflow:hidden}
+.foto img{width:100%;height:100%;object-fit:cover}
+.card-corpo{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:1.05rem}
+.card p{font-size:.9rem;opacity:.85;flex:1}
+.preco{font-family:var(--fonte-titulo);color:var(--laranja);font-size:1.2rem}
+.card .btn{width:100%;text-align:center}
+.filtros{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.filtro{min-height:44px;padding:8px 16px;background:transparent;color:var(--creme);border:2px solid var(--creme);font-family:var(--fonte-texto);font-weight:700;cursor:pointer;text-transform:uppercase;font-size:.8rem}
+.filtro.ativo,.filtro:hover{background:var(--creme);color:var(--fundo)}
+#busca{width:100%;max-width:420px;min-height:48px;padding:10px 14px;margin-bottom:28px;background:var(--fundo-2);border:2px solid var(--creme);color:var(--creme);font-size:1rem}
+
+/* Carrinho (gaveta lateral) */
+#fundo-gaveta{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:90;display:none}
+#gaveta{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--fundo);border-left:3px solid var(--laranja);z-index:100;transform:translateX(100%);transition:.3s;display:flex;flex-direction:column}
+#gaveta.aberta{transform:none}
+.gaveta-topo{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:2px solid var(--fundo-2)}
+.gaveta-topo button{background:none;border:2px solid var(--creme);color:var(--creme);width:44px;height:44px;font-size:1.2rem;cursor:pointer}
+#itens{flex:1;overflow-y:auto;padding:16px}
+.item-carrinho{display:flex;justify-content:space-between;gap:8px;padding:12px 0;border-bottom:1px solid var(--fundo-2);align-items:center}
+.qtd{display:flex;align-items:center;gap:8px}
+.qtd button{width:36px;height:36px;background:var(--creme);color:var(--fundo);border:0;font-weight:700;cursor:pointer}
+.remover{background:none!important;color:#FF8A7A!important;width:auto!important;text-decoration:underline}
+.gaveta-rodape{padding:16px;border-top:2px solid var(--fundo-2);overflow-y:auto;max-height:55%}
+.total{font-family:var(--fonte-titulo);font-size:1.3rem;margin-bottom:12px}
+.gaveta-rodape input,.gaveta-rodape select,.gaveta-rodape textarea{width:100%;min-height:44px;padding:8px 10px;margin-bottom:8px;background:var(--fundo-2);border:2px solid var(--creme);color:var(--creme);font-family:var(--fonte-texto);font-size:1rem}
+.vazio{opacity:.7;text-align:center;padding:32px 0}
+
+/* Quem somos */
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.duas p{margin-bottom:14px}
+.diferenciais{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-top:40px}
+.dif{border:2px solid var(--creme);padding:20px;text-align:center;box-shadow:-4px 4px 0 var(--laranja)}
+.dif span{display:block;font-size:2rem;margin-bottom:8px}
+@media(max-width:760px){.duas{grid-template-columns:1fr}}
+
+/* Localização, contato, FAQ */
+.mapa{width:100%;height:320px;border:2px solid var(--creme)}
+table{border-collapse:collapse;margin:16px 0;width:100%;max-width:360px}
+td{padding:6px 0;border-bottom:1px solid var(--fundo-2)}
+.contatos{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.contato{border:2px solid var(--creme);padding:20px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+details{border:2px solid var(--creme);margin-bottom:12px;background:var(--fundo-2)}
+summary{padding:16px;cursor:pointer;font-weight:700;min-height:48px}
+details p{padding:0 16px 16px}
+footer{border-top:3px solid var(--laranja);padding:40px 0 90px;text-align:center}
+footer ul{list-style:none;display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin:16px 0}
+footer p{margin:6px 0;font-size:.9rem;opacity:.85}
+
+/* Botão flutuante do WhatsApp */
+.zap{position:fixed;right:16px;bottom:16px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.8rem;border:2px solid var(--creme);box-shadow:0 4px 12px rgba(0,0,0,.5)}
+.zap:hover{transform:scale(1.08)}
+
+/* Animação leve ao rolar */
+.anima{opacity:0;transform:translateY(24px);transition:.6s}
+.anima.visivel{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.anima{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container topo">
+    <a href="#inicio" aria-label="Chapa Sanduberia - início"><img class="logo-mini" src="logo.jpeg" alt="Logo da Chapa Sanduberia"></a>
+    <nav id="menu" aria-label="Menu principal">
+      <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#cardapio">Cardápio</a></li>
+        <li><a href="#quem-somos">Quem Somos</a></li>
+        <li><a href="#localizacao">Localização</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+    <div class="acoes">
+      <span id="selo" class="selo" aria-live="polite"></span>
+      <button class="btn" id="abrir-carrinho-topo" type="button">Pedir agora (<span class="contador">0</span>)</button>
+      <button class="menu-btn" id="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- 2. INÍCIO -->
+<!-- 2. INÍCIO: frase forte + foto grande lado a lado.
+     A logo gigante saiu (já está no cabeçalho) e o espaço virou venda. -->
+<section class="hero" id="inicio">
+  <div class="container hero-grade">
+    <div>
+      <!-- EDITAR AQUI: bairro/cidade e tipo de atendimento -->
+      <span class="hero-selo">Brasília - DF • Delivery e retirada</span>
+      <h1>Sanduíche <span class="destaque">na chapa</span>, do jeito que tem que ser.</h1>
+      <p id="slogan"></p>
+      <div class="botoes">
+        <a class="btn" href="#cardapio">Ver cardápio</a>
+        <a class="btn vazado" id="zap-hero" href="#" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+      </div>
+      <ul class="hero-info">
+        <li>Hoje: <strong id="hoje"></strong></li>
+        <!-- EDITAR AQUI: preço do lanche mais barato -->
+        <li>Lanches a partir de <strong>R$ 28,90</strong></li>
+        <li>Pagamento no <strong>Pix ou cartão</strong></li>
+      </ul>
+    </div>
+    <div class="hero-foto-wrap">
+      <img class="hero-foto" src="img.png" alt="Hambúrguer da Chapa Sanduberia feito na chapa">
+      <span class="hero-carimbo">Feito na hora</span>
+      <!-- EDITAR AQUI: nome e preço do lanche da foto -->
+      <div class="hero-preco">
+        <small>Chapa Clássico</small>
+        <strong>R$ 28,90</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. MAIS PEDIDOS -->
+<section id="mais-pedidos">
+  <div class="container">
+    <h2>Mais pedidos</h2>
+    <p class="sub">Os queridinhos da casa.</p>
+    <div class="grade" id="destaques"></div>
+  </div>
+</section>
+
+<!-- 4. CARDÁPIO COMPLETO -->
+<section id="cardapio">
+  <div class="container">
+    <h2>Cardápio</h2>
+    <p class="sub">Tudo feito na chapa, na hora.</p>
+    <div class="filtros" id="filtros" role="group" aria-label="Filtrar por categoria"></div>
+    <label for="busca" class="sub" style="display:block;margin-bottom:6px">Buscar por nome</label>
+    <input id="busca" type="search" placeholder="Digite o nome do lanche">
+    <div class="grade" id="lista"></div>
+    <p class="vazio" id="sem-resultado" hidden>Nenhum item encontrado.</p>
+  </div>
+</section>
+
+<!-- 6. QUEM SOMOS -->
+<section id="quem-somos">
+  <div class="container">
+    <div class="duas">
+      <div class="anima">
+        <h2>Quem somos nós</h2>
+        <!-- EDITAR AQUI: conte a história real da sanduberia -->
+        <p>A Chapa nasceu da vontade de fazer sanduíche simples e bem-feito: carne na chapa quente, pão na manteiga e ingrediente de verdade.</p>
+        <p>Aqui o foco é o sabor. Sem frescura, com capricho em cada pedido, do preparo até a sua mesa ou a sua porta.</p>
+      </div>
+      <div class="foto anima" style="border:2px solid var(--creme);box-shadow:-5px 5px 0 var(--laranja)">
+        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=800&q=70" alt="Sanduíche sendo servido com batatas fritas" loading="lazy" onerror="this.style.display='none'">
+      </div>
+    </div>
+    <div class="diferenciais">
+      <div class="dif anima"><span>🔥</span><h3>Feito na chapa</h3></div>
+      <div class="dif anima"><span>🥖</span><h3>Pão na manteiga</h3></div>
+      <div class="dif anima"><span>🛵</span><h3>Pedido rápido</h3></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. LOCALIZAÇÃO -->
+<section id="localizacao">
+  <div class="container">
+    <h2>Localização</h2>
+    <p id="endereco" class="sub"></p>
+    <table id="tabela-horarios" aria-label="Horário de funcionamento"></table>
+    <iframe class="mapa" id="mapa" title="Mapa com a localização da Chapa Sanduberia" loading="lazy"></iframe>
+    <p style="margin-top:20px"><a class="btn" id="como-chegar" href="#" target="_blank" rel="noopener">Como chegar</a></p>
+  </div>
+</section>
+
+<!-- 8. CONTATO -->
+<section id="contato">
+  <div class="container">
+    <h2>Contato</h2>
+    <p class="sub">Fale com a gente.</p>
+    <div class="contatos">
+      <div class="contato"><h3>WhatsApp</h3><span id="c-zap"></span><a class="btn" id="c-zap-link" href="#" target="_blank" rel="noopener">Chamar</a></div>
+      <div class="contato"><h3>Instagram</h3><span id="c-insta"></span><a class="btn" id="c-insta-link" href="#" target="_blank" rel="noopener">Seguir</a></div>
+      <div class="contato"><h3>Endereço</h3><span id="c-end"></span><a class="btn" id="c-end-link" href="#" target="_blank" rel="noopener">Abrir mapa</a></div>
+      <div class="contato"><h3>Horário</h3><span id="c-hor"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. PERGUNTAS FREQUENTES -->
+<section id="faq">
+  <div class="container">
+    <h2>Perguntas frequentes</h2>
+    <p class="sub">&nbsp;</p>
+    <!-- EDITAR AQUI: ajuste as respostas conforme a realidade da loja -->
+    <details><summary>Vocês entregam?</summary><p>Sim, entregamos na região. Consulte as áreas atendidas pelo WhatsApp.</p></details>
+    <details><summary>Qual é a taxa de entrega?</summary><p>A taxa varia conforme o bairro e é informada no momento do pedido.</p></details>
+    <details><summary>Quais formas de pagamento?</summary><p>Pix, cartão de crédito, cartão de débito e dinheiro.</p></details>
+    <details><summary>Posso retirar no local?</summary><p>Pode! Faça o pedido pelo site e avise que vai retirar.</p></details>
+    <details><summary>Qual o tempo médio de preparo?</summary><p>Em média de 30 a 50 minutos, dependendo do movimento.</p></details>
+  </div>
+</section>
+</main>
+
+<!-- 10. RODAPÉ -->
+<footer>
+  <div class="container">
+    <img class="logo-mini" src="logo.jpeg" alt="Logo da Chapa Sanduberia" style="margin:auto;width:160px;height:54px">
+    <ul>
+      <li><a href="#inicio">Início</a></li><li><a href="#cardapio">Cardápio</a></li>
+      <li><a href="#quem-somos">Quem Somos</a></li><li><a href="#localizacao">Localização</a></li><li><a href="#contato">Contato</a></li>
+    </ul>
+    <p><a id="f-insta" href="#" target="_blank" rel="noopener"></a></p>
+    <p id="f-end"></p>
+    <p id="f-hor"></p>
+    <p id="f-copy"></p>
+  </div>
+</footer>
+
+<!-- 11. BOTÃO FLUTUANTE DO WHATSAPP -->
+<a class="zap" id="zap-flutuante" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">💬</a>
+
+<!-- 5. CARRINHO -->
+<div id="fundo-gaveta"></div>
+<aside id="gaveta" aria-label="Carrinho de compras" aria-hidden="true">
+  <div class="gaveta-topo"><h2 style="font-size:1.3rem;text-shadow:none;margin:0">Seu pedido</h2><button type="button" id="fechar-carrinho" aria-label="Fechar carrinho">✕</button></div>
+  <div id="itens"></div>
+  <div class="gaveta-rodape">
+    <div class="total">Total: <span id="total">R$ 0,00</span></div>
+    <input id="f-nome" type="text" placeholder="Seu nome" aria-label="Seu nome">
+    <input id="f-endereco" type="text" placeholder="Endereço de entrega" aria-label="Endereço de entrega">
+    <select id="f-pagto" aria-label="Forma de pagamento">
+      <option>Pix</option><option>Cartão de crédito</option><option>Cartão de débito</option><option>Dinheiro</option>
+    </select>
+    <textarea id="f-obs" rows="2" placeholder="Observação (ex.: sem cebola)" aria-label="Observação"></textarea>
+    <button class="btn" type="button" id="finalizar" style="width:100%">Enviar pedido no WhatsApp</button>
+  </div>
+</aside>
+
+<script>
+/* ===== CONFIGURAÇÕES: TROQUE OS DADOS AQUI ===== */
+const CONFIG = {
+  nome: "Chapa Sanduberia",
+  slogan: "Burger prensado na chapa quente, queijo derretido e pão selado na manteiga. Monte seu pedido aqui e receba em casa ou retire no balcão.", // EDITAR AQUI
+  cidade: "Brasília - DF",                                  // EDITAR AQUI
+  endereco: "Rua Exemplo, 123 - Centro, Brasília - DF",     // EDITAR AQUslogan: "Burger prensado na chapa quente, queijo derretido e pão selado na manteiga. Monte seu pedido aqui e receba em casa ou retire no balcão.",I
+  whatsapp: "5561999999999",                                // EDITAR AQUI: 55 + DDD + número, só dígitos
+  whatsappVisivel: "(61) 99999-9999",                       // EDITAR AQUI
+  instagram: "chapasanduberia",                             // EDITAR AQUI: sem o @
+  // Horários por dia da semana: [abre, fecha] ou null se fechado. Domingo = 0.
+  horarios: {
+    0:["18:00","23:30"],1:["18:00","23:30"],2:["18:00","23:30"],3:["18:00","23:30"],
+    4:["18:00","23:30"],5:["18:00","23:30"],6:["18:00","23:30"]
+  } // EDITAR AQUI
+};
+const DIAS = ["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+
+/* ===== CARDÁPIO: TROQUE NOMES, PREÇOS E FOTOS AQUI ===== */
+/* destaque:true aparece em "Mais pedidos". Preço em número (ex.: 29.9) */
+const F = "https://images.unsplash.com/";
+const CARDAPIO = [
+  {id:1,nome:"Chapa Clássico",desc:"Burger de 150g, queijo, alface, tomate e molho da casa.",preco:28.9,categoria:"Burgers",destaque:true,foto:F+"photo-1568901346375-23c9450c58cd?w=600&q=70"},
+  {id:2,nome:"Chapa Bacon",desc:"Burger de 150g, queijo cheddar, bacon crocante e maionese defumada.",preco:33.9,categoria:"Burgers",destaque:true,foto:F+"photo-1553979459-d2229ba7433b?w=600&q=70"},
+  {id:3,nome:"Duplo Cheddar",desc:"Dois burgers, cheddar derretido e cebola na chapa.",preco:38.9,categoria:"Burgers",destaque:true,foto:F+"photo-1571091718767-18b5b1457add?w=600&q=70"},
+  {id:4,nome:"Smash Cebola",desc:"Burger prensado na chapa, queijo prato e cebola caramelizada.",preco:31.9,categoria:"Burgers",destaque:false,foto:F+"photo-1594212699903-ec8a3eca50f5?w=600&q=70"},
+  {id:5,nome:"Combo Clássico",desc:"Chapa Clássico + batata média + refrigerante lata.",preco:42.9,categoria:"Combos",destaque:true,foto:F+"photo-1550547660-d9450f859349?w=600&q=70"},
+  {id:6,nome:"Combo Bacon",desc:"Chapa Bacon + batata média + refrigerante lata.",preco:47.9,categoria:"Combos",destaque:false,foto:F+"photo-1568901346375-23c9450c58cd?w=600&q=70"},
+  {id:7,nome:"Batata Frita",desc:"Porção de 300g, crocante e sequinha.",preco:19.9,categoria:"Porções",destaque:false,foto:F+"photo-1573080496219-bb080dd4f877?w=600&q=70"},
+  {id:8,nome:"Onion Rings",desc:"Anéis de cebola empanados, 8 unidades.",preco:21.9,categoria:"Porções",destaque:false,foto:F+"photo-1639024471283-03518883512d?w=600&q=70"},
+  {id:9,nome:"Refrigerante Lata",desc:"350ml, diversos sabores.",preco:6.5,categoria:"Bebidas",destaque:false,foto:F+"photo-1622483767028-3f66f32aef97?w=600&q=70"},
+  {id:10,nome:"Suco Natural",desc:"Copo de 400ml, sabor do dia.",preco:9.9,categoria:"Bebidas",destaque:false,foto:F+"photo-1600271886742-f049cd451bba?w=600&q=70"},
+  {id:11,nome:"Brownie",desc:"Brownie de chocolate com calda.",preco:14.9,categoria:"Sobremesas",destaque:false,foto:F+"photo-1606313564200-e75d5e30476c?w=600&q=70"},
+  {id:12,nome:"Sorvete com Calda",desc:"Duas bolas com calda à escolha.",preco:12.9,categoria:"Sobremesas",destaque:false,foto:F+"photo-1551024601-bec78aea704b?w=600&q=70"}
+];
+const CATEGORIAS = ["Todos","Burgers","Combos","Porções","Bebidas","Sobremesas"];
+
+/* ===== DAQUI PARA BAIXO NÃO PRECISA MEXER ===== */
+const $ = id => document.getElementById(id);
+const dinheiro = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+let carrinho = {};          // { idDoItem: quantidade }
+let categoriaAtual = "Todos";
+
+/* Preenche textos e links com os dados do CONFIG */
+function preencherDados(){
+  const zap = "https://wa.me/"+CONFIG.whatsapp;
+  const insta = "https://instagram.com/"+CONFIG.instagram;
+  const mapaBusca = encodeURIComponent(CONFIG.endereco);
+  $("slogan").textContent = CONFIG.slogan;
+  ["zap-hero","zap-flutuante","c-zap-link"].forEach(i=>$(i).href=zap);
+  $("c-zap").textContent = CONFIG.whatsappVisivel;
+  $("c-insta").textContent = "@"+CONFIG.instagram; $("c-insta-link").href = insta;
+  $("f-insta").textContent = "Instagram @"+CONFIG.instagram; $("f-insta").href = insta;
+  $("endereco").textContent = CONFIG.endereco; $("c-end").textContent = CONFIG.endereco; $("f-end").textContent = CONFIG.endereco;
+  $("c-end-link").href = $("como-chegar").href = "https://www.google.com/maps/search/?api=1&query="+mapaBusca;
+  $("mapa").src = "https://www.google.com/maps?q="+mapaBusca+"&output=embed";
+  const linhas = [0,1,2,3,4,5,6].map(d=>{const h=CONFIG.horarios[d];return [DIAS[d],h?h[0].replace(":","h")+" às "+h[1].replace(":","h"):"Fechado"];});
+  $("tabela-horarios").innerHTML = linhas.map(l=>`<tr><td>${l[0]}</td><td>${l[1]}</td></tr>`).join("");
+  $("c-hor").textContent = "Todos os dias conforme a tabela acima"; // EDITAR AQUI se os horários variarem
+  $("f-hor").textContent = "Horário de hoje: "+textoHoje();
+  $("f-copy").textContent = "© "+new Date().getFullYear()+" "+CONFIG.nome;
+}
+function textoHoje(){
+  const h = CONFIG.horarios[new Date().getDay()];
+  return h ? h[0].replace(":","h")+" às "+h[1].replace(":","h") : "Fechado";
+}
+/* Selo "Aberto agora" / "Fechado agora" */
+function atualizarSelo(){
+  const agora = new Date(), h = CONFIG.horarios[agora.getDay()];
+  const min = agora.getHours()*60+agora.getMinutes();
+  const paraMin = s => {const p=s.split(":");return +p[0]*60+ +p[1];};
+  const aberto = h && min>=paraMin(h[0]) && min<paraMin(h[1]);
+  const selo = $("selo");
+  selo.textContent = aberto ? "Aberto agora" : "Fechado agora";
+  selo.className = "selo "+(aberto?"aberto":"fechado");
+  $("hoje").textContent = textoHoje();
+}
+
+/* Cria o HTML de um card de produto */
+function cardHTML(i){
+  return `<article class="card anima"><div class="foto"><img src="${i.foto}" alt="Foto de ${i.nome}" loading="lazy" onerror="this.style.display='none'"></div>
+  <div class="card-corpo"><h3>${i.nome}</h3><p>${i.desc}</p><span class="preco">${dinheiro(i.preco)}</span>
+  <button class="btn" type="button" data-add="${i.id}">Adicionar</button></div></article>`;
+}
+function mostrarDestaques(){ $("destaques").innerHTML = CARDAPIO.filter(i=>i.destaque).slice(0,4).map(cardHTML).join(""); }
+function mostrarCardapio(){
+  const termo = $("busca").value.trim().toLowerCase();
+  const itens = CARDAPIO.filter(i=>(categoriaAtual==="Todos"||i.categoria===categoriaAtual)&&i.nome.toLowerCase().includes(termo));
+  $("lista").innerHTML = itens.map(cardHTML).join("");
+  $("sem-resultado").hidden = itens.length>0;
+  observar();
+}
+function montarFiltros(){
+  $("filtros").innerHTML = CATEGORIAS.map(c=>`<button type="button" class="filtro ${c===categoriaAtual?"ativo":""}" data-cat="${c}">${c}</button>`).join("");
+}
+
+/* Carrinho */
+function desenharCarrinho(){
+  const ids = Object.keys(carrinho);
+  let total = 0, qtdTotal = 0;
+  $("itens").innerHTML = ids.length ? ids.map(id=>{
+    const i = CARDAPIO.find(x=>x.id==id), q = carrinho[id]; total += i.preco*q; qtdTotal += q;
+    return `<div class="item-carrinho"><div><strong>${i.nome}</strong><br>${dinheiro(i.preco*q)}<br><button class="remover" data-rem="${id}" type="button">remover</button></div>
+    <div class="qtd"><button type="button" data-menos="${id}" aria-label="Diminuir">−</button><span>${q}</span><button type="button" data-mais="${id}" aria-label="Aumentar">+</button></div></div>`;
+  }).join("") : '<p class="vazio">Seu carrinho está vazio.</p>';
+  $("total").textContent = dinheiro(total);
+  document.querySelectorAll(".contador").forEach(c=>c.textContent=qtdTotal);
+}
+function abrirCarrinho(){ $("gaveta").classList.add("aberta"); $("fundo-gaveta").style.display="block"; $("gaveta").setAttribute("aria-hidden","false"); }
+function fecharCarrinho(){ $("gaveta").classList.remove("aberta"); $("fundo-gaveta").style.display="none"; $("gaveta").setAttribute("aria-hidden","true"); }
+
+/* Monta a mensagem e abre o WhatsApp */
+function finalizarPedido(){
+  const ids = Object.keys(carrinho);
+  if(!ids.length){ alert("Adicione algum item ao carrinho."); return; }
+  const nome = $("f-nome").value.trim(), end = $("f-endereco").value.trim();
+  if(!nome || !end){ alert("Preencha seu nome e o endereço de entrega."); return; }
+  let total = 0;
+  const linhas = ids.map(id=>{const i=CARDAPIO.find(x=>x.id==id),q=carrinho[id];total+=i.preco*q;return `• ${q}x ${i.nome} - ${dinheiro(i.preco*q)}`;});
+  const msg = `*Novo pedido - ${CONFIG.nome}*\n\n${linhas.join("\n")}\n\n*Total:* ${dinheiro(total)}\n*Nome:* ${nome}\n*Endereço:* ${end}\n*Pagamento:* ${$("f-pagto").value}\n*Observação:* ${$("f-obs").value.trim()||"nenhuma"}`;
+  window.open("https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(msg),"_blank");
+}
+
+/* Animação ao rolar */
+let obs;
+function observar(){
+  if(!("IntersectionObserver" in window)){document.querySelectorAll(".anima").forEach(e=>e.classList.add("visivel"));return;}
+  obs = obs || new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visivel");obs.unobserve(e.target);}}),{threshold:.1});
+  document.querySelectorAll(".anima:not(.visivel)").forEach(e=>obs.observe(e));
+}
+
+/* Eventos (cliques) */
+document.addEventListener("click",e=>{
+  const t = e.target;
+  if(t.dataset.add){ carrinho[t.dataset.add]=(carrinho[t.dataset.add]||0)+1; desenharCarrinho(); abrirCarrinho(); }
+  if(t.dataset.mais){ carrinho[t.dataset.mais]++; desenharCarrinho(); }
+  if(t.dataset.menos){ if(--carrinho[t.dataset.menos]<=0) delete carrinho[t.dataset.menos]; desenharCarrinho(); }
+  if(t.dataset.rem){ delete carrinho[t.dataset.rem]; desenharCarrinho(); }
+  if(t.dataset.cat){ categoriaAtual=t.dataset.cat; montarFiltros(); mostrarCardapio(); }
+  if(t.closest("nav a")){ $("menu").classList.remove("aberto"); $("menu-btn").setAttribute("aria-expanded","false"); }
+});
+$("busca").addEventListener("input",mostrarCardapio);
+$("menu-btn").addEventListener("click",()=>{const a=$("menu").classList.toggle("aberto");$("menu-btn").setAttribute("aria-expanded",a);});
+$("abrir-carrinho-topo").addEventListener("click",abrirCarrinho);
+$("fechar-carrinho").addEventListener("click",fecharCarrinho);
+$("fundo-gaveta").addEventListener("click",fecharCarrinho);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")fecharCarrinho();});
+$("finalizar").addEventListener("click",finalizarPedido);
+
+/* Início */
+preencherDados(); atualizarSelo(); setInterval(atualizarSelo,60000);
+mostrarDestaques(); montarFiltros(); mostrarCardapio(); desenharCarrinho(); observar();
+</script>
+</body>
+</html>
